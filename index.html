@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Love</title>
+    <style>
+      :root {
+        --primary-pink: #ffafbd;
+        --deep-pink: #ff4b2b;
+        --cake-color: #f191a0;
+        --frosting: #fff;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(135deg, var(--primary-pink), #ffc3a0);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: #4a4a4a;
+        padding-bottom: 50px;
+      }
+
+      /* --- Floating Hearts --- */
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) scale(0.5);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      .heart {
+        position: fixed;
+        color: rgba(255, 75, 43, 0.5);
+        font-size: 20px;
+        z-index: 1;
+      }
+
+      /* --- Header --- */
+      .container {
+        text-align: center;
+        z-index: 2;
+        padding: 20px;
+        max-width: 600px;
+      }
+
+      h1 {
+        font-size: 2.8rem;
+        color: white;
+        text-shadow: 0 0 15px rgba(255, 75, 43, 0.5);
+        margin-bottom: 5px;
+      }
+
+      /* --- The Cake --- */
+      .cake-container {
+        position: relative;
+        margin: 40px auto;
+        width: 150px;
+        height: 120px;
+        cursor: pointer;
+      }
+
+      .cake-layer {
+        position: absolute;
+        width: 150px;
+        height: 60px;
+        background: var(--cake-color);
+        border-radius: 10px 10px 0 0;
+        bottom: 0;
+        box-shadow: inset 0 -5px rgba(0, 0, 0, 0.1);
+      }
+
+      .frosting {
+        position: absolute;
+        width: 160px;
+        height: 20px;
+        background: var(--frosting);
+        border-radius: 20px;
+        top: 55px;
+        left: -5px;
+        z-index: 2;
+      }
+
+      .candle {
+        position: absolute;
+        width: 10px;
+        height: 40px;
+        background: #6a11cb;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 5px;
+      }
+
+      .flame {
+        position: absolute;
+        width: 15px;
+        height: 25px;
+        background: orange;
+        border-radius: 50% 50% 20% 20%;
+        top: -22px;
+        left: -2px;
+        box-shadow:
+          0 0 10px orange,
+          0 0 20px yellow;
+        animation: flicker 0.1s infinite alternate;
+        transition: opacity 0.5s ease;
+      }
+
+      @keyframes flicker {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.1);
+        }
+      }
+
+      /* --- Photos --- */
+      .photo-gallery {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0;
+      }
+
+      .photo-gallery img {
+        width: 120px;
+        height: 120px;
+        border-radius: 15px;
+        border: 4px solid white;
+        transition: 0.3s;
+      }
+
+      .photo-gallery img:hover {
+        transform: scale(1.1);
+      }
+
+      .btn {
+        background: var(--deep-pink);
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 50px;
+        cursor: pointer;
+        margin: 10px;
+      }
+
+      #surprise-msg {
+        display: none;
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Happy Birthday Men Kimleang🎂👸🏻!</h1>
+      <p id="typing-text" style="font-weight: bold; color: #d81b60"></p>
+
+      <div class="cake-container" onclick="blowCandle()">
+        <div class="candle">
+          <div class="flame" id="flame"></div>
+        </div>
+        <div class="frosting"></div>
+        <div class="cake-layer"></div>
+      </div>
+      <small style="color: white">(Tap the candle to blow it out!)</small>
+
+      <div class="photo-gallery">
+        <img src="4.PNG" alt="Us" />
+        <img src="1.PNG" alt="Memory" />
+      </div>
+
+      <button class="btn" onclick="revealMessage()">Read My Secret Note</button>
+      <div id="surprise-msg">
+        ""Happy Birthday, gorgeous! I was going to get you a huge gift, but then
+        I realized... you already have me. Pretty hard to top that, right? I
+        love you! and Happy Birthday again Babeee🎂❤️🎉💖"
+        <hr />
+        "B jea rbos O hx Baby girl🎁""
+      </div>
+    </div>
+
+    <div style="position: fixed; bottom: 20px; right: 20px">
+      <button class="btn" id="musicBtn" onclick="toggleMusic()">
+        🎵 Play Music
+      </button>
+      <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+
+    <script>
+      // Typing Effect
+      const text = "Make a wish before the flame goes out...";
+      let i = 0;
+      function type() {
+        if (i < text.length) {
+          document.getElementById("typing-text").innerHTML += text.charAt(i);
+          i++;
+          setTimeout(type, 80);
+        }
+      }
+      window.onload = type;
+
+      // Blow Candle
+      function blowCandle() {
+        document.getElementById("flame").style.opacity = "0";
+        alert("Your wish is my command! ❤️");
+      }
+
+      // Floating Hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animation = `float ${Math.random() * 2 + 3}s linear forwards`;
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+      setInterval(createHeart, 400);
+
+      function revealMessage() {
+        document.getElementById("surprise-msg").style.display = "block";
+      }
+
+      const music = document.getElementById("bgMusic");
+      function toggleMusic() {
+        if (music.paused) {
+          music.play();
+          musicBtn.innerText = "⏸ Pause";
+        } else {
+          music.pause();
+          musicBtn.innerText = "🎵 Play";
+        }
+      }
+    </script>
+  </body>
+</html>
